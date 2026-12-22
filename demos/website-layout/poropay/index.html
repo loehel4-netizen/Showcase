@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoroPay</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div data-include="sections/header.html" class="contents"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+<symbol id="i-transfer" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M19 9l-5 5-4-4-3 3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M17 17H7V7M17 7 7 17"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5l-5-5L2 17M16 7h6v6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol></defs></svg>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#dashboard"><i></i>PoroPay</a>
+    <nav class="links" aria-label="Main">
+      <a href="#dashboard" data-nav="dashboard">Dashboard</a><a href="#wallet" data-nav="wallet">Wallet</a><a href="#payments" data-nav="payments">Payments</a><a href="#analytics" data-nav="analytics">Analytics</a><a href="#markets" data-nav="markets">Markets</a>
+    </nav>
+    <div class="searchbox" id="searchbox" role="search">
+      <div class="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="q" type="text" placeholder="Search PoroPay" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-label="Search">
+        
+        <button class="iconbtn sm" id="q-clear" aria-label="Clear search" data-tip="Clear" data-tip-pos="end" hidden><svg class="ic"><use href="#i-x"/></svg></button>
+        <button class="iconbtn sm" id="q-mic" aria-label="Voice search" data-tip="Voice search" data-tip-pos="end"><svg class="ic"><use href="#i-mic"/></svg></button>
+      </div>
+      <div class="results" id="results" role="listbox" hidden></div>
+    </div>
+    <div class="notif-wrap">
+      <button class="iconbtn" id="bell" data-tip="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif"><svg class="ic"><use href="#i-bell"/></svg><span class="dot" id="bell-dot"></span></button>
+      <div class="notif" id="notif" hidden>
+        <div class="card-head"><div><h2>Notifications</h2><small id="n-count"></small></div><button class="linkbtn" id="read-all">Mark all as read</button></div>
+        <ul class="nlist">
+          <li><button class="n unread" data-go="#dashboard"><span class="tile"><svg class="ic"><use href="#i-in"/></svg></span><span class="nt"><b>Payment received</b><small>Savannah sent you $351.02</small></span><small class="when">2h</small></button></li>
+          <li><button class="n unread" data-go="#payments"><span class="tile"><svg class="ic"><use href="#i-card"/></svg></span><span class="nt"><b>Electricity bill due soon</b><small>$406.27 is due on the 10th</small></span><small class="when">5h</small></button></li>
+          <li><button class="n unread" data-go="#markets"><span class="tile"><svg class="ic"><use href="#i-trend"/></svg></span><span class="nt"><b>SOL is up 5.8% today</b><small>View it in Markets</small></span><small class="when">1d</small></button></li>
+          <li><button class="n" data-go="#settings"><span class="tile"><svg class="ic"><use href="#i-user"/></svg></span><span class="nt"><b>New sign-in detected</b><small>Chrome browser</small></span><small class="when">2d</small></button></li>
+        </ul>
+      </div>
+    </div>
+    <button class="iconbtn" id="open-settings" data-tip="Settings" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
+    <button class="avatar me" id="open-profile" data-tip="Account" data-tip-pos="right" aria-label="Account">PP</button>
+  </div>
+</header>
+</div>
+<main class="page" data-view="dashboard">
+  <div data-include="sections/balance.html" class="a-balance"><section class="hero">
+  <div class="hero-main">
+    <div class="hero-top"><p class="eyebrow">Welcome back</p><h1>Hi, PoroPori!</h1></div>
+    <div class="bal">
+      <small>Total balance</small>
+      <strong data-count="12480.50" data-pre="$">$12,480.50</strong>
+      <p class="delta"><span data-count="286.40" data-pre="+$">+$286.40</span> this month</p>
+    </div>
+  </div>
+  <div class="chips">
+    <div class="chip"><small>Income</small><b data-count="4820" data-pre="+$">+$4,820.00</b></div>
+    <div class="chip"><small>Spending</small><b id="chip-spend" data-count="2586.27" data-pre="−$">−$2,586.27</b></div>
+  </div>
+</section>
+</div>
+  <div data-include="sections/actions.html" class="a-actions"><section class="actions">
+  <button class="act" data-move="transfer"><span class="tile"><svg class="ic"><use href="#i-transfer"/></svg></span>Transfer</button>
+  <button class="act" data-move="pay"><span class="tile"><svg class="ic"><use href="#i-card"/></svg></span>Pay</button>
+  <button class="act" data-move="withdraw"><span class="tile"><svg class="ic"><use href="#i-download"/></svg></span>Withdraw</button>
+</section>
+</div>
+  <div data-include="sections/markets.html" class="a-mkt"><section class="card">
+  <div class="card-head"><h2>Markets</h2><a href="#markets">View all</a></div>
+  <ul class="tx mkl">
+    <li class="mk" data-chg="2.4"><span class="avatar sm tick">BTC</span><div class="nm"><b>Bitcoin</b><small>0.0412 BTC</small></div><svg class="spark up" data-spark="4,5,4.5,6,5.5,7,8" aria-hidden="true"></svg><div class="px"><b data-count="97420.50" data-pre="$">$97,420.50</b><small class="chg up" data-count="2.4" data-dec="1" data-pre="+" data-suf="%">+2.4%</small></div></li>
+    <li class="mk" data-chg="-1.1"><span class="avatar sm tick">ETH</span><div class="nm"><b>Ethereum</b><small>1.85 ETH</small></div><svg class="spark down" data-spark="8,7,7.5,6,6.5,5,5.5" aria-hidden="true"></svg><div class="px"><b data-count="3412.18" data-pre="$">$3,412.18</b><small class="chg down" data-count="1.1" data-dec="1" data-pre="−" data-suf="%">−1.1%</small></div></li>
+    <li class="mk" data-chg="5.8"><span class="avatar sm tick">SOL</span><div class="nm"><b>Solana</b><small>12.4 SOL</small></div><svg class="spark up" data-spark="3,4,3.5,5,6,5.5,8" aria-hidden="true"></svg><div class="px"><b data-count="214.67" data-pre="$">$214.67</b><small class="chg up" data-count="5.8" data-dec="1" data-pre="+" data-suf="%">+5.8%</small></div></li>
+    <li class="mk" data-chg="0.6"><span class="avatar sm tick">BNB</span><div class="nm"><b>BNB</b><small>3.2 BNB</small></div><svg class="spark up" data-spark="5,5.5,5,5.4,5.2,5.8,6" aria-hidden="true"></svg><div class="px"><b data-count="688.30" data-pre="$">$688.30</b><small class="chg up" data-count="0.6" data-dec="1" data-pre="+" data-suf="%">+0.6%</small></div></li>
+  </ul>
+</section>
+</div>
+  <div data-include="sections/quick-send.html" class="a-quick"><section class="card">
+  <div class="card-head"><h2>Quick Send</h2><a href="#transfer" data-move="transfer">Send money</a></div>
+  <div class="people">
+    <button class="person" data-contact="__new"><span class="avatar add"><svg class="ic"><use href="#i-plus"/></svg></span>Add</button>
+    <button class="person" data-contact="Guy Hawkins"><span class="avatar">GH</span>Guy Hawkins</button>
+    <button class="person" data-contact="Savannah"><span class="avatar">S</span>Savannah</button>
+    <button class="person" data-contact="Devon Lane"><span class="avatar">DL</span>Devon Lane</button>
+    <button class="person" data-contact="Cody Fisher"><span class="avatar">CF</span>Cody Fisher</button>
+  </div>
+</section>
+</div>
+  <div data-include="sections/scheduled.html" class="a-sched"><section class="card">
+  <div class="card-head"><h2>Scheduled Payments</h2><a href="#payments">Manage</a></div>
+  <div class="bills">
+    <button class="bill" data-biller="Water &amp; Sewage"><span class="tile"><svg class="ic"><use href="#i-drop"/></svg></span><span><b>Water &amp; Sewage</b><small>$473.85 / month</small></span></button>
+    <button class="bill" data-biller="Internet"><span class="tile"><svg class="ic"><use href="#i-wifi"/></svg></span><span><b>Internet</b><small>$169.43 / month</small></span></button>
+    <button class="bill" data-biller="Electricity"><span class="tile"><svg class="ic"><use href="#i-bolt"/></svg></span><span><b>Electricity</b><small>$406.27 / month</small></span></button>
+    <button class="bill" data-biller="Property Tax"><span class="tile"><svg class="ic"><use href="#i-bank"/></svg></span><span><b>Property Tax</b><small>$739.65 / month</small></span></button>
+    <button class="bill add" data-move="schedule"><svg class="ic"><use href="#i-plus"/></svg>Add more</button>
+  </div>
+</section>
+</div>
+  <div data-include="sections/goals.html" class="a-goals"><section class="card">
+  <div class="card-head"><h2>Savings Goals</h2></div>
+  <div class="goals">
+    <div class="goal" data-tip="62% of goal reached"><div class="goal-top"><b>Emergency Fund</b><small><span data-count="6200" data-dec="0" data-pre="$">$6,200</span> of $10,000</small></div><div class="track"><i style="width:62%;background:var(--brand)"></i></div></div>
+    <div class="goal" data-tip="58% of goal reached"><div class="goal-top"><b>New Laptop</b><small><span data-count="1150" data-dec="0" data-pre="$">$1,150</span> of $2,000</small></div><div class="track"><i style="width:57.5%;background:var(--brand)"></i></div></div>
+    <div class="goal" data-tip="27% of goal reached"><div class="goal-top"><b>Travel</b><small><span data-count="820" data-dec="0" data-pre="$">$820</span> of $3,000</small></div><div class="track"><i style="width:27.3%;background:var(--brand)"></i></div></div>
+  </div>
+</section>
+</div>
+  <div data-include="sections/transactions.html" class="a-trans"><section class="card">
+  <div class="card-head"><h2>Recent Transactions</h2><a href="#transactions">View all</a></div>
+  <div id="recent"></div>
+</section>
+</div>
+</main>
+<main class="page2 two" data-view="wallet" hidden><div data-include="sections/wallet.html" class="contents"><div class="title"><h1>Wallet</h1><p>Your cards and accounts</p></div>
+<section class="card">
+  <div class="card-head"><h2>My Cards</h2></div>
+  <div class="cards">
+    <div class="bankcard"><small>Debit</small><strong>•••• 4821</strong><span>PoroPori</span></div>
+    <div class="bankcard soft"><small>Savings</small><strong>•••• 1093</strong><span>PoroPori</span></div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><h2>Accounts</h2></div>
+  <ul class="tx">
+    <li><span class="tile"><svg class="ic"><use href="#i-wallet"/></svg></span><div><b>Checking</b><small>•••• 4821</small></div><em id="acc-checking" data-count="8240.15" data-pre="$">$8,240.15</em></li>
+    <li><span class="tile"><svg class="ic"><use href="#i-bank"/></svg></span><div><b>Savings</b><small>•••• 1093</small></div><em id="acc-savings" data-count="4240.35" data-pre="$">$4,240.35</em></li>
+  </ul>
+</section>
+</div></main>
+<main class="page2 split" data-view="payments" hidden><div data-include="sections/payments.html" class="contents"><div class="title"><h1>Payments</h1><p>Manage your scheduled bills</p></div>
+<section class="card side">
+  <small>Total scheduled</small>
+  <strong class="big" id="pay-total" data-count="1789.20" data-pre="$">$1,789.20</strong>
+  <small>per month · <span id="pay-count">4</span> active payments</small>
+</section>
+<section class="card main-col">
+  <div class="card-head"><h2>Scheduled</h2><a href="#transfer" data-move="schedule">Add new</a></div>
+  <ul class="tx pay">
+    <li><span class="tile"><svg class="ic"><use href="#i-bank"/></svg></span><div><b>Property Tax</b><small>Due on the 1st · $739.65</small></div><button class="paybtn" data-pay="Property Tax">Pay now</button></li>
+    <li><span class="tile"><svg class="ic"><use href="#i-drop"/></svg></span><div><b>Water &amp; Sewage</b><small>Due on the 5th · $473.85</small></div><button class="paybtn" data-pay="Water &amp; Sewage">Pay now</button></li>
+    <li><span class="tile"><svg class="ic"><use href="#i-bolt"/></svg></span><div><b>Electricity</b><small>Due on the 10th · $406.27</small></div><button class="paybtn" data-pay="Electricity">Pay now</button></li>
+    <li><span class="tile"><svg class="ic"><use href="#i-wifi"/></svg></span><div><b>Internet</b><small>Due on the 15th · $169.43</small></div><button class="paybtn" data-pay="Internet">Pay now</button></li>
+  </ul>
+</section>
+</div></main>
+<main class="page2" data-view="analytics" hidden><div data-include="sections/analytics.html" class="contents"><div class="title"><h1>Analytics</h1><p>See where your money goes</p></div>
+<section class="card wide">
+  <div class="card-head ctl">
+    <div><small>Total spent</small><strong class="big" id="a-total"></strong></div>
+    <div class="ctls">
+      <div class="seg" id="seg-type" aria-label="Chart type">
+        <button data-type="donut" aria-pressed="true">Donut</button>
+        <button data-type="bar" aria-pressed="false">Bar</button>
+        <button data-type="line" aria-pressed="false">Line</button>
+      </div>
+      <div class="seg" id="seg-period" aria-label="Period">
+        <button data-period="week" aria-pressed="false">Week</button>
+        <button data-period="month" aria-pressed="true">Month</button>
+        <button data-period="year" aria-pressed="false">Year</button>
+      </div>
+    </div>
+  </div>
+  <div class="chart-wrap" id="chart-wrap"><div class="chart" id="chart"></div><ul class="legend" id="legend"></ul></div>
+</section>
+</div></main>
+<main class="page2" data-view="markets" hidden><div data-include="sections/markets-page.html" class="contents"><div class="title"><h1>Markets</h1><p>Token prices shown here are sample data for the demo.</p></div>
+<section class="card wide">
+  <div class="card-head"><h2>Tokens</h2>
+    <div class="seg" id="seg-mk" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="up" aria-pressed="false">Gainers</button><button data-f="down" aria-pressed="false">Losers</button></div></div>
+  <ul class="tx mkl" id="mk-list">
+    <li class="mk" data-chg="2.4"><span class="avatar sm tick">BTC</span><div class="nm"><b>Bitcoin</b><small>0.0412 BTC</small></div><svg class="spark up" data-spark="4,5,4.5,6,5.5,7,8" aria-hidden="true"></svg><div class="px"><b data-count="97420.50" data-pre="$">$97,420.50</b><small class="chg up" data-count="2.4" data-dec="1" data-pre="+" data-suf="%">+2.4%</small></div><div class="trade"><button class="paybtn" data-demo>Buy</button><button class="paybtn" data-demo>Sell</button></div></li>
+    <li class="mk" data-chg="-1.1"><span class="avatar sm tick">ETH</span><div class="nm"><b>Ethereum</b><small>1.85 ETH</small></div><svg class="spark down" data-spark="8,7,7.5,6,6.5,5,5.5" aria-hidden="true"></svg><div class="px"><b data-count="3412.18" data-pre="$">$3,412.18</b><small class="chg down" data-count="1.1" data-dec="1" data-pre="−" data-suf="%">−1.1%</small></div><div class="trade"><button class="paybtn" data-demo>Buy</button><button class="paybtn" data-demo>Sell</button></div></li>
+    <li class="mk" data-chg="5.8"><span class="avatar sm tick">SOL</span><div class="nm"><b>Solana</b><small>12.4 SOL</small></div><svg class="spark up" data-spark="3,4,3.5,5,6,5.5,8" aria-hidden="true"></svg><div class="px"><b data-count="214.67" data-pre="$">$214.67</b><small class="chg up" data-count="5.8" data-dec="1" data-pre="+" data-suf="%">+5.8%</small></div><div class="trade"><button class="paybtn" data-demo>Buy</button><button class="paybtn" data-demo>Sell</button></div></li>
+    <li class="mk" data-chg="0.6"><span class="avatar sm tick">BNB</span><div class="nm"><b>BNB</b><small>3.2 BNB</small></div><svg class="spark up" data-spark="5,5.5,5,5.4,5.2,5.8,6" aria-hidden="true"></svg><div class="px"><b data-count="688.30" data-pre="$">$688.30</b><small class="chg up" data-count="0.6" data-dec="1" data-pre="+" data-suf="%">+0.6%</small></div><div class="trade"><button class="paybtn" data-demo>Buy</button><button class="paybtn" data-demo>Sell</button></div></li>
+    <li class="mk" data-chg="-3.2"><span class="avatar sm tick">ADA</span><div class="nm"><b>Cardano</b><small>850 ADA</small></div><svg class="spark down" data-spark="7,6.5,7,5.5,5,5.5,4" aria-hidden="true"></svg><div class="px"><b data-count="0.92" data-pre="$">$0.92</b><small class="chg down" data-count="3.2" data-dec="1" data-pre="−" data-suf="%">−3.2%</small></div><div class="trade"><button class="paybtn" data-demo>Buy</button><button class="paybtn" data-demo>Sell</button></div></li>
+    <li class="mk" data-chg="0.0"><span class="avatar sm tick">USDC</span><div class="nm"><b>USD Coin</b><small>1,200 USDC</small></div><svg class="spark flat" data-spark="5,5,5,5,5,5,5" aria-hidden="true"></svg><div class="px"><b data-count="1.00" data-pre="$">$1.00</b><small class="chg flat" data-count="0.0" data-dec="1" data-pre="" data-suf="%">0.0%</small></div><div class="trade"><button class="paybtn" data-demo>Buy</button><button class="paybtn" data-demo>Sell</button></div></li>
+  </ul>
+</section>
+</div></main>
+<main class="page2 two" data-view="settings" hidden><div data-include="sections/settings.html" class="contents"><div class="title"><h1>Settings</h1><p>Manage how PoroPay looks and behaves</p></div>
+<section class="card">
+  <div class="card-head"><h2>Appearance</h2></div>
+  <label class="opt"><span><b>Dark mode</b><small>Use a darker color scheme</small></span><input type="checkbox" class="switch" id="opt-dark" role="switch"></label>
+  <label class="opt"><span><b>Reduce motion</b><small>Turn off animations and transitions</small></span><input type="checkbox" class="switch" id="opt-motion" role="switch"></label>
+</section>
+<section class="card">
+  <div class="card-head"><h2>About</h2></div>
+  <p class="note"><b>PoroPay Demo</b> · Version 0.1</p>
+  <p class="note">This is a demo build. Account, security and notification settings will be added in a later release.</p>
+</section>
+</div></main>
+<main class="page2 narrow" data-view="transfer" hidden><div data-include="sections/transfer.html" class="contents"><div class="title"><h1>Move money</h1><p>Send, pay or withdraw from your Checking account</p></div>
+<section class="card form-card">
+  <div class="seg" id="seg-move" aria-label="Action">
+    <button data-m="transfer" aria-pressed="true">Transfer</button><button data-m="pay" aria-pressed="false">Pay</button><button data-m="withdraw" aria-pressed="false">Withdraw</button><button data-m="schedule" aria-pressed="false">Schedule</button>
+  </div>
+  <form id="move-form" novalidate>
+    <div class="avail"><small>Available in Checking</small><strong id="avail" data-count="8240.15" data-pre="$">$8,240.15</strong></div>
+    <label class="f" data-for="transfer"><span>Recipient</span><select id="f-recipient"></select></label>
+    <label class="f" data-for="transfer" id="row-newname" hidden><span>Recipient name</span><input id="f-newname" maxlength="40" autocomplete="off" placeholder="Full name"></label>
+    <label class="f" data-for="pay"><span>Biller</span><select id="f-biller"></select></label>
+    <label class="f" data-for="withdraw"><span>Withdraw to</span><select id="f-dest"><option>Linked bank account •••• 7730</option><option>Cash at ATM</option></select></label>
+    <label class="f" data-for="schedule"><span>Biller name</span><input id="f-bname" maxlength="40" autocomplete="off" placeholder="e.g. Gym membership"></label>
+    <label class="f" data-for="schedule"><span>Due day of month</span><select id="f-day"></select></label>
+    <label class="f"><span id="amt-label">Amount</span><span class="money"><i>$</i><input id="f-amount" inputmode="decimal" autocomplete="off" placeholder="0.00"></span></label>
+    <label class="f" data-for="transfer withdraw"><span>Note (optional)</span><input id="f-note" maxlength="60" autocomplete="off"></label>
+    <p class="err" id="f-err" role="alert" hidden></p>
+    <button class="primary" id="f-submit" type="submit">Send money</button>
+  </form>
+  <div class="done" id="move-done" hidden>
+    <span class="tile"><svg class="ic"><use href="#i-check"/></svg></span>
+    <h2 id="done-title"></h2><p id="done-msg"></p>
+    <div class="done-actions"><button class="primary" id="done-again" type="button">Make another</button><a class="ghost" href="#dashboard">Back to dashboard</a></div>
+  </div>
+</section>
+</div></main>
+<main class="page2" data-view="transactions" hidden><div data-include="sections/transactions-page.html" class="contents"><div class="title"><h1>Transactions</h1><p>Your account activity</p></div>
+<section class="card wide">
+  <div class="card-head"><h2>Activity</h2>
+    <div class="seg" id="seg-tx" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="out" aria-pressed="false">Sent</button><button data-f="in" aria-pressed="false">Received</button></div>
+  </div>
+  <div id="tx-all"></div>
+</section>
+</div></main>
+<div data-include="sections/nav.html" class="contents"><nav class="tabbar" aria-label="Tabs">
+  <a href="#dashboard" data-nav="dashboard"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+  <a href="#wallet" data-nav="wallet"><svg class="ic"><use href="#i-wallet"/></svg>Wallet</a>
+  <a href="#payments" data-nav="payments"><svg class="ic"><use href="#i-card"/></svg>Payments</a>
+  <a href="#analytics" data-nav="analytics"><svg class="ic"><use href="#i-chart"/></svg>Analytics</a>
+  <a href="#markets" data-nav="markets"><svg class="ic"><use href="#i-trend"/></svg>Markets</a>
+</nav>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Counter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: #0d0d0d; color: #f5f5ef; font-family: ui-monospace, 'DM Mono', monospace; }
+  body { display: grid; place-items: center; padding: 16px; }
+
+  .counter { display: flex; gap: clamp(14px, 4vw, 48px); }
+  .unit { display: grid; gap: 10px; justify-items: center; }
+  .digits { display: flex; font: 800 clamp(40px, 12vw, 120px)/1 system-ui, sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .unit:last-child .digits { color: #b6ff38; }
+  .slot { position: relative; width: .62em; height: 1.1em; clip-path: inset(0 -.3em); }
+  .slot span { position: absolute; inset: 0; display: grid; place-items: center; }
+  .unit small { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: #777770; }
+
+  .note { position: fixed; right: 16px; bottom: 14px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: #777770; }
+
+  @media (max-width: 520px) { .counter { display: grid; grid-template-columns: repeat(2, auto); gap: 28px 40px; } }
+</style>
+</head>
+<body>
+<div class="counter" id="counter" role="img" aria-label="Counting down to Christmas">
+  <div class="unit" aria-hidden="true"><div class="digits" data-u="days"></div><small>Days</small></div>
+  <div class="unit" aria-hidden="true"><div class="digits" data-u="hours"></div><small>Hours</small></div>
+  <div class="unit" aria-hidden="true"><div class="digits" data-u="minutes"></div><small>Minutes</small></div>
+  <div class="unit" aria-hidden="true"><div class="digits" data-u="seconds"></div><small>Seconds</small></div>
+</div>
+<p class="note" id="note">Counting down to Dec 25</p>
+
+<script>
+(() => {
+  const counter = document.getElementById('counter'), note = document.getElementById('note');
+  const boxes = Object.fromEntries([...counter.querySelectorAll('[data-u]')].map((el) => [el.dataset.u, el]));
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(.2,.8,.2,1)';
+  let first = true, timer = 0;
+
+  /* Each digit slides out upward while the new one slides in from below */
+  const setDigit = (slot, ch, animate) => {
+    const old = slot.lastElementChild;
+    if (old && old.textContent === ch) return;
+    const next = document.createElement('span');
+    next.textContent = ch;
+    slot.append(next);
+    if (!old) return;
+    if (!animate) return old.remove();
+    old.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { duration: 450, easing: EASE, fill: 'forwards' }).onfinish = () => old.remove();
+    next.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: EASE });
+  };
+  const setDigits = (box, text, animate) => {
+    while (box.children.length < text.length) box.append(Object.assign(document.createElement('i'), { className: 'slot' }));
+    while (box.children.length > text.length) box.lastElementChild.remove();
+    [...text].forEach((ch, i) => setDigit(box.children[i], ch, animate));
+  };
+
+  const target = (now) => {
+    const y = now.getFullYear();
+    return new Date(now >= new Date(y, 11, 26) ? y + 1 : y, 11, 25);
+  };
+
+  const tick = () => {
+    const now = new Date(), end = target(now);
+    const left = Math.max(0, Math.floor((end - now) / 1000));
+    const parts = { days: Math.floor(left / 86400), hours: Math.floor(left % 86400 / 3600), minutes: Math.floor(left % 3600 / 60), seconds: left % 60 };
+    const animate = !first && !still.matches;
+    for (const key in parts) setDigits(boxes[key], String(parts[key]).padStart(2, '0'), animate);
+    first = false;
+    note.textContent = left ? 'Counting down to Dec 25' : 'Merry Christmas';
+    counter.setAttribute('aria-label', `${parts.days} days, ${parts.hours} hours and ${parts.minutes} minutes until Christmas`);
+    timer = setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+  };
+
+  /* Stop the timer while the tab is hidden */
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(timer);
+    if (!document.hidden) { first = true; tick(); }
+  });
+  tick();
+})();
+</script>
+</body>
+</html>

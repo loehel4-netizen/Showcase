@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Card Stack</title>
+<style>
+  :root { --bg: #0d0d0d; --line: #2a2a2a; --text: #f5f5ef; --muted: #a3a39b; --w: min(280px, 68vw, 46dvh); --ease: cubic-bezier(.25, 1.15, .4, 1); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: grid; place-items: center; }
+  .note { position: fixed; right: 16px; bottom: 14px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: #777770; pointer-events: none; }
+
+  .stack { position: relative; width: var(--w); aspect-ratio: 3 / 4; perspective: 900px; touch-action: none; }
+  .stack:focus-visible { outline: 2px solid var(--text); outline-offset: 20px; border-radius: 20px; }
+  @media (hover: hover) { .stack:hover:not(.is-dragging) { --spread: 1.5; } }
+
+  .card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px;
+    background: var(--c); color: var(--t, var(--text)); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+    --ei: calc(var(--i) - var(--p, 0) * var(--m, 1));
+    transform: translate3d(calc(var(--ei) * 16px * var(--spread, 1) + var(--dx, 0px)), calc(var(--ei) * -11px * var(--spread, 1) + var(--dy, 0px)), 0)
+      rotate(calc(var(--j) * var(--ei) + var(--drot, 0deg))) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(calc(1 - var(--ei) * .04));
+    transition: transform .55s var(--ease), border-color .2s;
+    user-select: none; -webkit-user-select: none; }
+  .card.top { --m: 0; cursor: grab; }
+  @media (hover: hover) { .card.top:hover { border-color: #555; } }
+  .card.dragging { transition: none; cursor: grabbing; border-color: #555; }
+  .is-dragging .card:not(.dragging) { transition: transform .12s linear; }
+  .card.out { transition: transform .28s cubic-bezier(.5, 0, .9, .5); }
+
+  .card small { font-size: 12px; letter-spacing: .08em; opacity: .6; }
+  .card h2 { font-size: calc(var(--w) * .15); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="stack" id="stack" tabindex="0" role="group" aria-label="Card stack. Press left or right arrow, Enter or Space to send the top card to the back.">
+  <article class="card" style="--c:#f5f5ef;--t:#0d0d0d;--j:-1.4deg"><small>01</small><h2>Blank card</h2></article>
+  <article class="card" style="--c:#222222;--j:1.2deg"><small>02</small><h2>Words go here</h2></article>
+  <article class="card" style="--c:#171717;--j:-1.1deg"><small>03</small><h2>Fill me in</h2></article>
+  <article class="card" style="--c:#2a2a2a;--j:1.5deg"><small>04</small><h2>Almost something</h2></article>
+  <article class="card" style="--c:#1c1c1c;--j:-1.3deg"><small>05</small><h2>Soon</h2></article>
+</div>
+<p class="note">Drag the card</p>
+
+<script>
+(() => {
+  const stack = document.getElementById('stack');
+  let order = [...stack.querySelectorAll('.card')], busy = false, drag = null;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const render = () => order.forEach((c, i) => {
+    c.style.setProperty('--i', i);
+    c.style.zIndex = order.length - i;
+    c.classList.toggle('top', i === 0);
+    c.setAttribute('aria-hidden', i ? 'true' : 'false');
+  });
+  render();
+
+  const clearTilt = (c) => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); };
+  const clearDrag = (c) => ['--dx', '--dy', '--drot'].forEach((k) => c.style.removeProperty(k));
+
+  function dismiss(dir) {
+    if (busy) return;
+    busy = true;
+    const top = order[0];
+    clearTilt(top);
+    top.classList.remove('dragging');
+    stack.classList.remove('is-dragging');
+    top.classList.add('out');
+    top.style.setProperty('--dx', dir * innerWidth + 'px');
+    top.style.setProperty('--drot', dir * 16 + 'deg');
+    stack.style.setProperty('--p', 1);
+    setTimeout(() => {
+      top.classList.remove('out');
+      clearDrag(top);
+      stack.style.setProperty('--p', 0);
+      order.push(order.shift());
+      render();
+      busy = false;
+    }, still.matches ? 0 : 290);
+  }
+
+  stack.addEventListener('pointerdown', (e) => {
+    if (busy || e.button > 0 || e.target.closest('.card') !== order[0]) return;
+    const c = order[0];
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, vx: 0, dx: 0, c };
+    c.setPointerCapture(e.pointerId);
+    c.classList.add('dragging');
+    stack.classList.add('is-dragging');
+    clearTilt(c);
+  });
+
+  stack.addEventListener('pointermove', (e) => {
+    if (drag) {
+      if (e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag.vx = (e.clientX - drag.lx) / (e.timeStamp - drag.lt || 1);
+      drag.lx = e.clientX; drag.lt = e.timeStamp; drag.dx = dx;
+      drag.c.style.setProperty('--dx', dx + 'px');
+      drag.c.style.setProperty('--dy', dy * .5 + 'px');
+      drag.c.style.setProperty('--drot', dx * .06 + 'deg');
+      stack.style.setProperty('--p', Math.min(1, Math.abs(dx) / 140).toFixed(3));
+      return;
+    }
+    if (busy || e.pointerType !== 'mouse' || still.matches) return;
+    const c = order[0], r = c.getBoundingClientRect();
+    const k = (v) => Math.max(-.5, Math.min(.5, v));
+    c.style.setProperty('--rx', (-k((e.clientY - r.top) / r.height - .5) * 9).toFixed(2) + 'deg');
+    c.style.setProperty('--ry', (k((e.clientX - r.left) / r.width - .5) * 11).toFixed(2) + 'deg');
+  });
+
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { c, dx, vx } = drag;
+    drag = null;
+    if (e.type !== 'pointercancel' && (Math.abs(dx) > 110 || (Math.abs(vx) > .6 && Math.abs(dx) > 25))) return dismiss(Math.sign(dx || vx) || 1);
+    c.classList.remove('dragging');
+    stack.classList.remove('is-dragging');
+    clearDrag(c);
+    stack.style.setProperty('--p', 0);
+  };
+  stack.addEventListener('pointerup', release);
+  stack.addEventListener('pointercancel', release);
+  stack.addEventListener('pointerleave', () => { if (!drag) clearTilt(order[0]); });
+
+  stack.addEventListener('keydown', (e) => {
+    const dir = { ArrowRight: 1, ArrowLeft: -1, Enter: 1, ' ': 1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    dismiss(dir);
+  });
+})();
+</script>
+</body>
+</html>

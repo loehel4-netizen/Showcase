@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modular Grid</title>
+    <style>
+      /* Demo page only: leave this block out when you copy the component into your site */
+      html, body { height: 100%; margin: 0; overflow: hidden; background: #0d0d0d; }
+      body { box-sizing: border-box; padding: clamp(10px, 2.4vmin, 22px); }
+      html body > .mg { --mg-height: 100%; min-height: 0; }
+
+      /* ===== Modular Grid component (everything is scoped to .mg) ===== */
+      .mg {
+        --mg-accent: #b6ff38;
+        --mg-ink: #0d0d0d;
+        --mg-surface: #151515;
+        --mg-text: #f5f5ef;
+        --mg-muted: #9a9a92;
+        --mg-gap: clamp(6px, 1.2cqmin, 12px);
+        --mg-step: .26s;
+
+        container-type: size; /* sizes follow the component's box, not the screen */
+        height: var(--mg-height, clamp(420px, 70vh, 640px));
+        min-height: 320px;
+        color: var(--mg-text);
+        font-family: system-ui, sans-serif;
+      }
+      .mg *, .mg *::before, .mg *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      /* 6 x 4 bento: one hero tile, three stat tiles, one wide strip */
+      .mg-grid { height: 100%; display: grid; gap: var(--mg-gap); grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+      .mg .mg-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: clamp(10px, 2.6cqmin, 22px); border: 1px solid rgba(255, 255, 255, .14); background: var(--mg-surface); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+      .mg-label { font: 500 clamp(10px, 1.7cqmin, 13px)/1.3 ui-monospace, 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--mg-muted); }
+      .mg-title, .mg-value { font-weight: 800; letter-spacing: -.06em; line-height: .88; }
+
+      .mg .mg-hero { grid-area: 1 / 1 / 4 / 5; background: var(--mg-accent); border-color: var(--mg-accent); color: var(--mg-ink); }
+      .mg-hero .mg-label { color: #304500; }
+      .mg-title { font-size: clamp(34px, min(11.5cqw, 19cqh), 150px); }
+      .mg-stat { grid-column: 5 / 7; }
+      .mg-value { font-size: clamp(26px, min(9cqw, 11cqh), 90px); font-variant-numeric: tabular-nums; color: var(--mg-accent); }
+      .mg .mg-strip { grid-area: 4 / 1 / 5 / 7; justify-content: flex-end; }
+      .mg-tagline { font: 500 clamp(10px, 1.7cqmin, 13px)/1.3 ui-monospace, 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--mg-muted); }
+
+      /* Hover effects only on devices that can hover, so they don't stick after a tap */
+      @media (hover: hover) {
+        .mg .mg-tile:hover { transform: translateY(-3px); border-color: var(--mg-accent); box-shadow: 0 8px 24px rgba(0, 0, 0, .55), inset 0 0 24px rgba(182, 255, 56, .08); }
+        .mg .mg-hero:hover { border-color: var(--mg-accent); box-shadow: 0 10px 28px rgba(182, 255, 56, .25), inset 0 0 0 2px var(--mg-ink); }
+      }
+      .mg .mg-tile:active { transform: translateY(-1px) scale(.99); }
+
+      /* Strict one-by-one reveal: each tile finishes before the next starts. --i sets its turn. */
+      .mg.is-waiting .mg-tile { opacity: 0; }
+      .mg.is-animating .mg-tile { animation: mg-reveal .22s cubic-bezier(.2, .85, .25, 1) calc(var(--i) * var(--mg-step)) backwards; }
+      @keyframes mg-reveal { from { opacity: 0; transform: translateY(22px) scale(.94); } }
+
+      /* Narrow containers: hero on top, three stats in a row */
+      @container (max-width: 520px) {
+        .mg .mg-hero { grid-area: 1 / 1 / 3 / 7; }
+        .mg .mg-stat { grid-column: span 2; grid-row: 3; }
+        .mg-title { font-size: clamp(34px, min(18cqw, 16cqh), 110px); }
+        .mg-value { font-size: clamp(26px, min(13cqw, 9cqh), 64px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mg .mg-tile { animation: none !important; transition: none; transform: none !important; opacity: 1 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== Modular Grid: copy this section ===== -->
+    <section class="mg" data-modular-grid aria-label="Modular grid demo">
+      <div class="mg-grid">
+        <article class="mg-tile mg-hero" style="--i: 0">
+          <p class="mg-label">01 / Layout</p>
+          <h2 class="mg-title">MODULAR<br />GRID</h2>
+        </article>
+        <article class="mg-tile mg-stat" style="--i: 1">
+          <p class="mg-label">Tiles</p>
+          <p class="mg-value">05</p>
+        </article>
+        <article class="mg-tile mg-stat" style="--i: 2">
+          <p class="mg-label">Columns</p>
+          <p class="mg-value">06</p>
+        </article>
+        <article class="mg-tile mg-stat" style="--i: 3">
+          <p class="mg-label">Rows</p>
+          <p class="mg-value">04</p>
+        </article>
+        <article class="mg-tile mg-strip" style="--i: 4">
+          <p class="mg-tagline">Mixed tile sizes, one rhythm</p>
+        </article>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        document.querySelectorAll('[data-modular-grid]').forEach((root) => {
+          const lastTile = root.querySelector('.mg-tile:last-child');
+
+          const play = () => {
+            root.classList.remove('is-waiting', 'is-animating');
+            if (reduceMotion.matches) return;
+            void root.offsetWidth; // reflow so the animation can restart
+            root.classList.add('is-animating');
+          };
+
+          // Clicking any tile restarts the reveal
+          root.addEventListener('click', (event) => {
+            if (event.target.closest('.mg-tile')) play();
+          });
+
+          root.addEventListener('animationend', (event) => {
+            if (event.target === lastTile) root.classList.remove('is-animating');
+          });
+
+          // Wait until the grid is on screen, so visitors don't miss it further down a page
+          if (!('IntersectionObserver' in window) || reduceMotion.matches) return;
+          root.classList.add('is-waiting');
+          const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            play();
+          }, { threshold: 0.25 });
+          observer.observe(root);
+        });
+      })();
+    </script>
+  </body>
+</html>
