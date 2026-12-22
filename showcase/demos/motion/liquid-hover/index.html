@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Hover</title>
+    <style>
+      /* Reset and base canvas layout */
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; overflow: hidden; background: #0d0d0d; color: #f5f5ef; font-family: ui-monospace, 'DM Mono', monospace; cursor: none; }
+      
+      /* Centered headline with tight tracking */
+      h1 { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 800 clamp(34px, 13vw, 120px)/.86 system-ui, sans-serif; letter-spacing: -.07em; }
+      
+      /* Gooey filter container with negative inset to prevent edge clipping */
+      .goo { position: fixed; inset: -60px; filter: url(#goo); mix-blend-mode: difference; pointer-events: none; contain: strict; }
+      
+      /* Individual liquid droplets sized in graduating viewport units */
+      .blob { position: absolute; left: 0; top: 0; width: 22vmin; height: 22vmin; border-radius: 50%; background: #b6ff38; will-change: transform; backface-visibility: hidden; }
+      .blob:nth-child(2) { width: 16vmin; height: 16vmin; }
+      .blob:nth-child(3) { width: 11vmin; height: 11vmin; }
+      .blob:nth-child(4) { width: 7.5vmin; height: 7.5vmin; }
+      .blob:nth-child(5) { width: 4.5vmin; height: 4.5vmin; }
+      
+      /* Subtle top-left helper caption */
+      p { position: fixed; top: 14px; left: 16px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: #777770; }
+    </style>
+  </head>
+  <body>
+    <!-- Hidden SVG defining the metaball/gooey alpha-threshold filter -->
+    <svg width="0" height="0" aria-hidden="true">
+      <filter id="goo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -13" />
+      </filter>
+    </svg>
+
+    <h1>LIQUID<br />HOVER</h1>
+
+    <!-- Liquid droplets rendered inside the filtered difference layer -->
+    <div class="goo" aria-hidden="true">
+      <i class="blob"></i><i class="blob"></i><i class="blob"></i><i class="blob"></i><i class="blob"></i>
+    </div>
+
+    <p>Move your cursor</p>
+
+    <script>
+      // Select all droplet elements and check user motion preferences
+      const blobs = [...document.querySelectorAll('.blob')]
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      // Chained spring stiffness and damping coefficients for each trailing droplet
+      const spring = [0.13, 0.095, 0.07, 0.052, 0.038]
+      const damping = [0.78, 0.8, 0.82, 0.84, 0.86]
+      const count = blobs.length
+
+      // Cache viewport dimensions to avoid layout reads inside the animation loop
+      let width = innerWidth
+      let height = innerHeight
+      let halfW = width * 0.5
+      let halfH = height * 0.5
+      let orbitAmpX = width * 0.22
+      let orbitAmpY = height * 0.18
+
+      addEventListener('resize', () => {
+        width = innerWidth
+        height = innerHeight
+        halfW = width * 0.5
+        halfH = height * 0.5
+        orbitAmpX = width * 0.22
+        orbitAmpY = height * 0.18
+      }, { passive: true })
+
+      // Initialize cursor, target, and physics state at the center of the viewport
+      let cursorX = halfW
+      let cursorY = halfH
+      let targetX = halfW
+      let targetY = halfH
+      let hovering = false
+      let idleBlend = 1
+      let time = 0
+      let rafId = 0
+      const points = blobs.map(() => ({ x: halfW, y: halfH, vx: 0, vy: 0 }))
+
+      /**
+       * Applies GPU-accelerated translation, velocity-aligned rotation, and volume-preserving stretch
+       */
+      const draw = (blob, x, y, angle = 0, sx = 1, sy = 1) => {
+        blob.style.transform = `translate3d(${(x + 60).toFixed(2)}px,${(y + 60).toFixed(2)}px,0) translate(-50%,-50%) rotate(${angle.toFixed(4)}rad) scale(${sx.toFixed(4)},${sy.toFixed(4)})`
+      }
+
+      // Track pointer coordinates across mouse and touch interactions
+      addEventListener('pointermove', (event) => {
+        hovering = true
+        cursorX = event.clientX
+        cursorY = event.clientY
+      }, { passive: true })
+      document.addEventListener('mouseleave', () => { hovering = false })
+
+      /**
+       * Main animation loop handling smooth idle blending and spring physics
+       */
+      function frame() {
+        time += 0.01
+        idleBlend += ((hovering ? 0 : 1) - idleBlend) * 0.035
+
+        const orbitX = halfW + Math.cos(time * 1.3) * orbitAmpX
+        const orbitY = halfH + Math.sin(time * 1.7) * orbitAmpY
+
+        targetX = cursorX + (orbitX - cursorX) * idleBlend
+        targetY = cursorY + (orbitY - cursorY) * idleBlend
+
+        let goalX = targetX
+        let goalY = targetY
+
+        for (let i = 0; i < count; i++) {
+          const point = points[i]
+          const vx = (point.vx + (goalX - point.x) * spring[i]) * damping[i]
+          const vy = (point.vy + (goalY - point.y) * spring[i]) * damping[i]
+          const x = point.x + vx
+          const y = point.y + vy
+
+          point.vx = vx
+          point.vy = vy
+          point.x = x
+          point.y = y
+
+          const speed = Math.hypot(vx, vy)
+          const stretch = speed > 20.25 ? 0.45 : speed / 45
+          const angle = Math.atan2(vy, vx)
+          draw(blobs[i], x, y, angle, 1 + stretch, 1 - stretch * 0.45)
+
+          goalX = x
+          goalY = y
+        }
+        rafId = requestAnimationFrame(frame)
+      }
+
+      // Automatically pause animation when the tab is hidden to save CPU/GPU
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelAnimationFrame(rafId)
+          rafId = 0
+        } else if (!reduceMotion && !rafId) {
+          rafId = requestAnimationFrame(frame)
+        }
+      })
+
+      // Respect reduced-motion settings or start the animation loop
+      if (reduceMotion) blobs.forEach((blob, index) => draw(blob, halfW + (index - 2) * 20, halfH))
+      else rafId = requestAnimationFrame(frame)
+    </script>
+  </body>
+</html>

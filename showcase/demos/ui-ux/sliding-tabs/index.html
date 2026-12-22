@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sliding Tabs</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; overflow: hidden; background: #0d0d0d; color: #f5f5ef; font-family: system-ui, sans-serif; }
+      body { display: grid; place-items: center; padding: 16px; }
+      .wrap { width: min(440px, 100%); display: grid; gap: 22px; }
+      .note { position: fixed; right: 16px; bottom: 14px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: #777770; pointer-events: none; }
+
+      /* Indicator slides under the active tab using CSS variables set from JS */
+      .tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.14); background: #151515; }
+      .tabs::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% / 3); background: #b6ff38; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+      .tabs button { position: relative; padding: 13px 0; background: none; border: 0; cursor: pointer; font: 10px ui-monospace, 'DM Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: #8b8b83; transition: color .25s; }
+      .tabs button[aria-selected="true"] { color: #0d0d0d; }
+      .tabs button:focus-visible { outline: 1px solid #b6ff38; outline-offset: 3px; }
+
+      .panel { min-height: 120px; padding: 20px; border: 1px solid rgba(255,255,255,.14); }
+      .panel h2 { font-size: clamp(30px, 8vw, 46px); letter-spacing: -.06em; line-height: .9; animation: in .35s both; }
+      .panel p { margin-top: 14px; font-size: 12px; line-height: 1.6; color: #999; animation: in .35s .05s both; }
+      @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+      @media (prefers-reduced-motion: reduce) { *, *::before { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" aria-selected="true">Design</button>
+        <button role="tab" aria-selected="false">Build</button>
+        <button role="tab" aria-selected="false">Ship</button>
+      </div>
+      <div class="panel" role="tabpanel"><h2 id="t">Design</h2><p id="d">Sketch the idea, pick the type, lock the grid.</p></div>
+    </div>
+    <p class="note">Click a tab</p>
+
+    <script>
+      const copy = [
+        ['Design', 'Sketch the idea, pick the type, lock the grid.'],
+        ['Build', 'Turn the layout into clean, responsive code.'],
+        ['Ship', 'Test on real devices, then put it online.'],
+      ]
+      const tabs = document.getElementById('tabs')
+      const buttons = [...tabs.children]
+      const title = document.getElementById('t'), note = document.getElementById('d')
+      function select(i) {
+        tabs.style.setProperty('--i', i)
+        buttons.forEach((b, n) => b.setAttribute('aria-selected', n === i))
+        // Re-trigger the entrance animation on the panel text
+        ;[title, note].forEach((el) => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = '' })
+        title.textContent = copy[i][0]; note.textContent = copy[i][1]
+      }
+      buttons.forEach((b, i) => b.addEventListener('click', () => select(i)))
+      tabs.addEventListener('keydown', (e) => {
+        const cur = buttons.findIndex((b) => b.getAttribute('aria-selected') === 'true')
+        const next = e.key === 'ArrowRight' ? Math.min(cur + 1, 2) : e.key === 'ArrowLeft' ? Math.max(cur - 1, 0) : cur
+        if (next !== cur) { select(next); buttons[next].focus() }
+      })
+    </script>
+  </body>
+</html>

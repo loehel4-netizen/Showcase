@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoroPay</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div data-include="sections/header.html" class="contents"></div>
+<main class="page" data-view="dashboard">
+  <div data-include="sections/balance.html" class="a-balance"></div>
+  <div data-include="sections/actions.html" class="a-actions"></div>
+  <div data-include="sections/markets.html" class="a-mkt"></div>
+  <div data-include="sections/quick-send.html" class="a-quick"></div>
+  <div data-include="sections/scheduled.html" class="a-sched"></div>
+  <div data-include="sections/goals.html" class="a-goals"></div>
+  <div data-include="sections/transactions.html" class="a-trans"></div>
+</main>
+<main class="page2 two" data-view="wallet" hidden><div data-include="sections/wallet.html" class="contents"></div></main>
+<main class="page2 split" data-view="payments" hidden><div data-include="sections/payments.html" class="contents"></div></main>
+<main class="page2" data-view="analytics" hidden><div data-include="sections/analytics.html" class="contents"></div></main>
+<main class="page2" data-view="markets" hidden><div data-include="sections/markets-page.html" class="contents"></div></main>
+<main class="page2 two" data-view="settings" hidden><div data-include="sections/settings.html" class="contents"></div></main>
+<main class="page2 narrow" data-view="transfer" hidden><div data-include="sections/transfer.html" class="contents"></div></main>
+<main class="page2" data-view="transactions" hidden><div data-include="sections/transactions-page.html" class="contents"></div></main>
+<div data-include="sections/nav.html" class="contents"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
